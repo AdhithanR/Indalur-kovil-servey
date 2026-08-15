@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>இந்தலூர் கோவில் கும்பாபிஷேகம் - கருத்துக் கணிப்பு</title>
+<style>
+  @font-face {
+    font-family: 'Tamil';
+    src: local('Noto Sans Tamil');
+  }
+  :root{
+    --maroon:#7A1E2B;
+    --maroon-dark:#4E1119;
+    --gold:#C9A227;
+    --gold-light:#E9CD7A;
+    --ivory:#FBF3E4;
+    --teal:#1F5C55;
+    --ink:#2B1810;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Noto Sans Tamil','Latha','Catamaran',sans-serif;
+    background:var(--ivory);
+    color:var(--ink);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .kalasam-band{
+    height:10px;
+    background:repeating-linear-gradient(90deg,var(--gold) 0 18px,var(--maroon) 18px 36px);
+  }
+  header{
+    background:linear-gradient(180deg,var(--maroon) 0%,var(--maroon-dark) 100%);
+    color:var(--ivory);
+    padding:36px 20px 44px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:-1px;
+    height:24px;
+    background:
+      radial-gradient(circle at 10px 0, transparent 12px, var(--ivory) 13px) 0 0/24px 24px repeat-x;
+  }
+  .om{
+    font-size:34px;
+    color:var(--gold-light);
+    letter-spacing:6px;
+    margin-bottom:6px;
+  }
+  header h1{
+    font-size:26px;
+    margin:6px 0 4px;
+    line-height:1.4;
+  }
+  header p{
+    margin:0;
+    font-size:14px;
+    color:var(--gold-light);
+    opacity:.9;
+  }
+  main{
+    max-width:640px;
+    margin:0 auto;
+    padding:28px 18px 60px;
+  }
+  .intro{
+    background:#fff;
+    border:1px solid #eadfc4;
+    border-left:5px solid var(--gold);
+    border-radius:10px;
+    padding:16px 18px;
+    font-size:14.5px;
+    line-height:1.7;
+    margin-bottom:26px;
+  }
+  .q-card{
+    background:#fff;
+    border-radius:12px;
+    padding:20px 18px;
+    margin-bottom:16px;
+    box-shadow:0 2px 10px rgba(122,30,43,0.07);
+    border:1px solid #f0e6cf;
+  }
+  .q-num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:26px;height:26px;
+    background:var(--maroon);
+    color:var(--gold-light);
+    border-radius:50%;
+    font-size:13px;
+    font-weight:700;
+    margin-right:8px;
+    flex-shrink:0;
+  }
+  .q-title{
+    display:flex;
+    align-items:flex-start;
+    font-size:16px;
+    font-weight:600;
+    margin-bottom:14px;
+    line-height:1.5;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .opt{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:11px 12px;
+    border:1.5px solid #e8ddc2;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:14.5px;
+    transition:.15s;
+  }
+  .opt:active{transform:scale(0.98);}
+  .opt input{accent-color:var(--maroon); width:18px;height:18px;}
+  .opt.selected{
+    border-color:var(--maroon);
+    background:#FDF6E9;
+  }
+  .stars{display:flex;gap:6px;font-size:30px;}
+  .star{cursor:pointer;color:#e2d6b8;transition:.15s;}
+  .star.active{color:var(--gold);}
+  textarea{
+    width:100%;
+    min-height:76px;
+    border:1.5px solid #e8ddc2;
+    border-radius:8px;
+    padding:10px 12px;
+    font-family:inherit;
+    font-size:14.5px;
+    resize:vertical;
+  }
+  textarea:focus, input[type=text]:focus{outline:2px solid var(--gold); border-color:var(--maroon);}
+  .submit-bar{
+    position:sticky;
+    bottom:0;
+    background:linear-gradient(180deg, transparent, var(--ivory) 30%);
+    padding:16px 0 6px;
+  }
+  button.primary{
+    width:100%;
+    padding:15px;
+    background:var(--maroon);
+    color:var(--gold-light);
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    letter-spacing:.3px;
+  }
+  button.primary:active{background:var(--maroon-dark);}
+  button.primary:disabled{opacity:.5;}
+  .foot-link{
+    text-align:center;
+    margin-top:18px;
+  }
+  .foot-link a{
+    color:var(--teal);
+    font-size:13px;
+    text-decoration:underline;
+    cursor:pointer;
+  }
+  .thankyou{
+    text-align:center;
+    padding:60px 20px;
+  }
+  .thankyou .om{font-size:44px;}
+  .thankyou h2{font-size:22px;margin:14px 0 8px;}
+  .thankyou p{font-size:14.5px;color:#6b5240;}
+  .thankyou button{
+    margin-top:22px;
+    background:transparent;
+    border:1.5px solid var(--maroon);
+    color:var(--maroon);
+    padding:10px 20px;
+    border-radius:8px;
+    font-size:14px;
+  }
+  /* Admin */
+  .admin-wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px;}
+  .admin-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .admin-head h2{font-size:19px;margin:0;color:var(--maroon-dark);}
+  .back-btn{
+    background:none;border:1px solid var(--maroon);color:var(--maroon);
+    padding:8px 14px;border-radius:7px;font-size:13px;cursor:pointer;
+  }
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+  .stat-box{background:#fff;border:1px solid #eadfc4;border-radius:10px;padding:14px;text-align:center;}
+  .stat-box .num{font-size:24px;font-weight:800;color:var(--maroon);}
+  .stat-box .lbl{font-size:12px;color:#7a6a55;margin-top:2px;}
+  .resp-card{
+    background:#fff;border:1px solid #eee0c0;border-radius:10px;
+    padding:14px 16px;margin-bottom:10px;font-size:13.5px;
+  }
+  .resp-card .rq{font-weight:700;color:var(--maroon-dark);margin-top:8px;}
+  .resp-card .rq:first-child{margin-top:0;}
+  .resp-card .ra{color:#3a3a3a;margin:2px 0 0;}
+  .resp-time{font-size:11px;color:#a6906f;margin-bottom:6px;}
+  .empty-state{text-align:center;padding:40px 20px;color:#8a7a60;}
+  .loading{text-align:center;padding:40px;color:#8a7a60;}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+const QUESTIONS = [
+  {
+    id:"q1",
+    text:"கும்பாபிஷேக பணி நடைபெறுவது பற்றி உங்களுக்கு எவ்வளவு தெரியும்?",
+    type:"radio",
+    options:["முழுவதும் தெரியும்","கொஞ்சம் தெரியும்","எதுவும் தெரியாது"]
+  },
+  {
+    id:"q2",
+    text:"தற்போது நடைபெறும் பணியின் தரம் (Quality) பற்றி உங்கள் மதிப்பீடு?",
+    type:"stars"
+  },
+  {
+    id:"q3",
+    text:"பணி நிர்ணயிக்கப்பட்ட காலத்திற்குள் முடிவடையும் என நம்புகிறீர்களா?",
+    type:"radio",
+    options:["ஆம், நம்புகிறேன்","இல்லை, தாமதம் ஆகும்","சொல்ல முடியாது"]
+  },
+  {
+    id:"q4",
+    text:"கோவில் நிர்வாக கமிட்டியின் பணி மேலாண்மை மீது உங்கள் திருப்தி நிலை?",
+    type:"stars"
+  },
+  {
+    id:"q5",
+    text:"பணி மற்றும் செலவு விவரங்கள் பற்றி கிராம மக்களுக்கு போதுமான தகவல் தெரிவிக்கப்படுகிறதா?",
+    type:"radio",
+    options:["ஆம், முழுமையாக தெரியும்","ஓரளவு தெரியும்","இல்லை, தெரியவில்லை"]
+  },
+  {
+    id:"q6",
+    text:"கும்பாபிஷேக விழா நாளில் நேரடியாக பங்கேற்க திட்டமிட்டுள்ளீர்களா?",
+    type:"radio",
+    options:["நிச்சயமாக வருவேன்","வர முயற்சிப்பேன்","வர முடியாது"]
+  },
+  {
+    id:"q7",
+    text:"கோவில் பணிக்கு நன்கொடை / சேவை அளிக்க தயாராக உள்ளீர்களா?",
+    type:"radio",
+    options:["ஏற்கெனவே அளித்துவிட்டேன்","அளிக்க தயார்","தற்போது முடியாது"]
+  },
+  {
+    id:"q8",
+    text:"பணியில் உடனடியாக கவனம் செலுத்த வேண்டிய பகுதி எது என நினைக்கிறீர்கள்?",
+    type:"text",
+    placeholder:"உதா: சுற்றுச்சுவர், மின் இணைப்பு, சாலை வசதி..."
+  },
+  {
+    id:"q9",
+    text:"விழாவை சிறப்பாக நடத்த கூடுதலாக என்ன ஏற்பாடுகள் செய்யலாம் என நினைக்கிறீர்கள்?",
+    type:"text",
+    placeholder:"உங்கள் யோசனையை பகிரவும்"
+  },
+  {
+    id:"q10",
+    text:"கும்பாபிஷேக பணி மற்றும் அதன் மேலாண்மை குறித்து உங்கள் முழுமையான கருத்து / ஆலோசனை",
+    type:"textarea",
+    placeholder:"உங்கள் கருத்தை விரிவாக பகிரவும்..."
+  }
+];
+
+const app = document.getElementById('app');
+let answers = {};
+let view = 'form'; // form | thanks | admin
+
+function starsHtml(qid, val){
+  let h = '<div class="stars" data-q="'+qid+'">';
+  for(let i=1;i<=5;i++){
+    h += '<span class="star '+(val>=i?'active':'')+'" data-val="'+i+'">&#9733;</span>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function renderForm(){
+  let html = `
+    <div class="kalasam-band"></div>
+    <header>
+      <div class="om">ॐ</div>
+      <h1>இந்தலூர் ஸ்ரீ கோவில்<br>கும்பாபிஷேக பணி - கருத்துக் கணிப்பு</h1>
+      <p>உங்கள் கருத்து கிராம வளர்ச்சிக்கு முக்கியம்</p>
+    </header>
+    <main>
+      <div class="intro">
+        வணக்கம்! நமது ஊர் கோவிலில் நடைபெறும் கும்பாபிஷேக பணி குறித்து கிராம மக்களின் கருத்துக்களை சேகரிக்க இந்த சிறு கணிப்பு தயார் செய்யப்பட்டுள்ளது. கீழே உள்ள 10 கேள்விகளுக்கு பதிலளிக்கவும் — சுமார் 2 நிமிடங்கள் மட்டுமே ஆகும்.
+      </div>
+  `;
+
+  QUESTIONS.forEach((q, idx) => {
+    html += `<div class="q-card">
+      <div class="q-title"><span class="q-num">${idx+1}</span><span>${q.text}</span></div>`;
+
+    if(q.type === 'radio'){
+      html += '<div class="options">';
+      q.options.forEach(opt => {
+        const sel = answers[q.id] === opt ? 'selected' : '';
+        html += `<label class="opt ${sel}" data-q="${q.id}" data-val="${opt}">
+          <input type="radio" name="${q.id}" ${answers[q.id]===opt?'checked':''}>
+          <span>${opt}</span>
+        </label>`;
+      });
+      html += '</div>';
+    } else if(q.type === 'stars'){
+      html += starsHtml(q.id, answers[q.id] || 0);
+    } else if(q.type === 'text'){
+      html += `<input type="text" data-q="${q.id}" placeholder="${q.placeholder||''}" value="${answers[q.id]||''}">`;
+    } else if(q.type === 'textarea'){
+      html += `<textarea data-q="${q.id}" placeholder="${q.placeholder||''}">${answers[q.id]||''}</textarea>`;
+    }
+    html += `</div>`;
+  });
+
+  html += `
+      <div class="submit-bar">
+        <button class="primary" id="submitBtn">✓ கருத்தை பதிவு செய்</button>
+      </div>
+    </main>
+  `;
+  app.innerHTML = html;
+  attachFormEvents();
+}
+
+function attachFormEvents(){
+  document.querySelectorAll('.opt').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const q = el.dataset.q, val = el.dataset.val;
+      answers[q] = val;
+      renderForm();
+    });
+  });
+  document.querySelectorAll('.stars').forEach(container=>{
+    container.querySelectorAll('.star').forEach(star=>{
+      star.addEventListener('click', ()=>{
+        const q = container.dataset.q;
+        answers[q] = parseInt(star.dataset.val);
+        renderForm();
+      });
+    });
+  });
+  document.querySelectorAll('input[type=text]').forEach(el=>{
+    el.addEventListener('input', ()=>{ answers[el.dataset.q] = el.value; });
+  });
+  document.querySelectorAll('textarea').forEach(el=>{
+    el.addEventListener('input', ()=>{ answers[el.dataset.q] = el.value; });
+  });
+  document.getElementById('submitBtn').addEventListener('click', submitSurvey);
+}
+
+const FORMSPREE_URL = 'https://formspree.io/f/moealgev';
+
+async function submitSurvey(){
+  const answeredCount = QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== '').length;
+  if(answeredCount < QUESTIONS.length){
+    alert('தயவுசெய்து அனைத்து கேள்விகளுக்கும் பதிலளிக்கவும் (' + answeredCount + '/10 முடிந்தது)');
+    return;
+  }
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'பதிவு செய்யப்படுகிறது...';
+
+  const formData = new FormData();
+  QUESTIONS.forEach(q => {
+    const ans = answers[q.id];
+    const displayAns = q.type === 'stars' ? (ans + ' / 5 star') : ans;
+    formData.append(q.text, displayAns);
+  });
+  formData.append('_submitted_at', new Date().toLocaleString('ta-IN'));
+
+  try{
+    const res = await fetch(FORMSPREE_URL, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    });
+    if(!res.ok) throw new Error('save failed');
+    answers = {};
+    view = 'thanks';
+    renderThanks();
+  }catch(e){
+    alert('பதிவு செய்வதில் சிக்கல் ஏற்பட்டது. Internet connection சரி பார்த்து மீண்டும் முயற்சிக்கவும்.');
+    btn.disabled = false;
+    btn.textContent = '✓ கருத்தை பதிவு செய்';
+  }
+}
+
+function renderThanks(){
+  app.innerHTML = `
+    <div class="kalasam-band"></div>
+    <header>
+      <div class="om">ॐ</div>
+      <h1>நன்றி!</h1>
+      <p>உங்கள் கருத்து பதிவு செய்யப்பட்டது</p>
+    </header>
+    <div class="thankyou">
+      <p>இந்தலூர் கோவில் கும்பாபிஷேக பணி வெற்றிகரமாக நடைபெற உங்கள் ஆசி வேண்டும்.</p>
+      <button id="newResp">மற்றொரு பதில் அளிக்க</button>
+    </div>
+  `;
+  document.getElementById('newResp').addEventListener('click', ()=>{ view='form'; renderForm(); });
+}
+
+renderForm();
+</script>
+</body>
+</html>
